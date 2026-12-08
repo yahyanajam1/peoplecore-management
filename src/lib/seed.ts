@@ -1,6 +1,4 @@
-import bcrypt from "bcryptjs";
 import { connectDB } from "./db";
-import { AdminUser } from "@/models/AdminUser";
 import { LeaveType } from "@/models/LeaveType";
 import { LeavePolicy } from "@/models/LeavePolicy";
 import { HolidayCalendar } from "@/models/HolidayCalendar";
@@ -22,32 +20,13 @@ export async function logConfigChange(
 }
 
 /**
- * Ensures default Admin user exists (safe to run on login/startup).
- */
-export async function ensureDefaultAdmin(): Promise<void> {
-  await connectDB();
-  const existingAdmin = await AdminUser.findOne({
-    email: "admin@company.com",
-  });
-  if (!existingAdmin) {
-    const passwordHash = await bcrypt.hash("Admin@123", 10);
-    await AdminUser.create({
-      name: "PeopleOps Lead",
-      email: "admin@company.com",
-      passwordHash,
-      role: "SUPER_ADMIN",
-    });
-  }
-}
-
-/**
  * Seeds initial HRMS leave configurations if empty, or resets all configs when force=true.
  */
 export async function seedLeaveConfigurations(
   force = false,
   actorEmail = "system@company.com"
 ): Promise<{ seeded: boolean }> {
-  await ensureDefaultAdmin();
+  await connectDB();
 
   if (force) {
     await Promise.all([
