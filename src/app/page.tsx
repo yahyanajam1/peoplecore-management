@@ -8,7 +8,17 @@ import {
 export default function HomePage() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12 sm:px-6">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_rgba(99,102,241,0.10),transparent_36%),linear-gradient(to_bottom,_#fafafa,_#f4f5f7)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(99,102,241,0.10),transparent_36%),linear-gradient(to_bottom,_#fafafa,_#f4f5f7)]" />
+        <div className="absolute -left-32 top-[12%] h-80 w-80 rounded-full bg-indigo-300/20 blur-3xl" />
+        <div className="absolute -right-28 bottom-[8%] h-96 w-96 rounded-full bg-sky-300/25 blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_0.7px,transparent_0.7px)] [background-size:26px_26px] opacity-[0.14]" />
+        <div className="absolute left-[14%] top-[16%] h-14 w-14 rotate-12 rounded-2xl border border-indigo-300/30" />
+        <div className="absolute bottom-[18%] right-[14%] h-24 w-24 rounded-full border border-sky-400/25" />
+      </div>
 
       <section className="w-full max-w-3xl">
         <div className="mb-8 text-center">
